@@ -1,0 +1,22 @@
+inherit_gem:
+  rubocop-rails-omakase: rubocop.yml
+plugins:
+  - rubocop-minitest
+  - rubocop-flog-flay
+AllCops:
+  TargetRubyVersion: 4.0
+  NewCops: enable
+
+# Omakase starts with these departments disabled.
+Bundler:
+  Enabled: true
+Gemspec:
+  Enabled: true
+Lint:
+  Enabled: true
+Metrics:
+  Enabled: true
+Performance:
+  Enabled: true
+Security:
+  Enabled: true
