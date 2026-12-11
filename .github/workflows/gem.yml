@@ -43,20 +43,21 @@ jobs:
       - name: Check Ruby syntax and warnings
         run: git ls-files -z '*.rb' '*.gemspec' Gemfile | xargs -0 -n1 ruby -wc
       - run: bundle exec bundle-audit check --update
-      - run: bundle exec rubocop --format github
+      - name: Check this repository with Flog and Flay
+        run: bundle exec rubocop --only FlogFlay --format github
+      - name: Run Omakase and remaining RuboCop checks
+        run: bundle exec rubocop --except FlogFlay --format github
       - run: gem build --strict rubocop-flog-flay.gemspec
-      - name: Load both cops from the installed package
+      - name: Exercise both cops from the installed package
         run: |
           export GEM_HOME="$(mktemp -d)"
           export GEM_PATH="$GEM_HOME"
           gem install --no-document ./*.gem
           cd "$GEM_HOME"
-          "$GEM_HOME/bin/rubocop" --plugin rubocop-flog-flay --show-cops FlogFlay/Flog,FlogFlay/Flay > cops.yml
-          grep '^FlogFlay/Flog:' cops.yml
-          grep '^FlogFlay/Flay:' cops.yml
-          echo 'plugins: [rubocop-flog-flay]' > .rubocop.yml
-          ruby -e 'puts "def slow; #{"step; " * 41}end"' > sample.rb
-          "$GEM_HOME/bin/rubocop" --only FlogFlay --fail-level fatal -f json sample.rb | jq -e '.files[0].offenses[0].cop_name == "FlogFlay/Flog"'
+          printf 'plugins: [rubocop-flog-flay]\nAllCops: {NewCops: enable, TargetRubyVersion: 4.0}\n' > .rubocop.yml
+          ruby -e 'puts "def slow; #{"step; " * 41}end", "def copy; #{"call; " * 41}end"' > sample.rb
+          "$GEM_HOME/bin/rubocop" --only FlogFlay --fail-level fatal -f json sample.rb |
+            jq -e '([.files[].offenses[].cop_name] | unique) == ["FlogFlay/Flay", "FlogFlay/Flog"]'
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: gem
