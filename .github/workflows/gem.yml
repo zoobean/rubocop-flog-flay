@@ -32,6 +32,19 @@ jobs:
           path: coverage/
           if-no-files-found: error
 
+  codeql:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+        with:
+          languages: ruby
+          queries: security-and-quality
+      - uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+
   lint-and-package:
     runs-on: ubuntu-24.04
     steps:
@@ -66,7 +79,7 @@ jobs:
 
   publish:
     if: github.event_name == 'release'
-    needs: [test, lint-and-package]
+    needs: [test, codeql, lint-and-package]
     runs-on: ubuntu-24.04
     permissions:
       contents: read

@@ -78,4 +78,4 @@ Run `bundle install`, then `bundle exec ruby test/plugin_test.rb -n /flay/` for 
 
 Run `COVERAGE=true bundle exec ruby test/plugin_test.rb` to measure line and branch coverage across RuboCop processes. Open `coverage/index.html` for the annotated report. CI requires 95% line and 85% branch coverage across all library files. Each run shows the totals in the Actions summary and saves the HTML and JSON reports in the `coverage` artifact.
 
-CI tests Ruby 4.0, lints the code, builds the gem and loads both cops from a clean install. To release, update the gemspec version and lockfile together, merge the reviewed change and publish a GitHub release tagged `v<version>`. The workflow checks the tag and publishes the verified artifact to Zoobean's GitHub Packages registry.
+CI tests Ruby 4.0, runs CodeQL security and quality queries, checks this repository with both cops, builds the gem and loads both cops from a clean install. To release, update the gemspec version and lockfile together, merge the reviewed change and publish a GitHub release tagged `v<version>`. The workflow checks the tag and publishes the verified artifact to Zoobean's GitHub Packages registry.
