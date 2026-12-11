@@ -7,7 +7,7 @@ Gem::Specification.new do |spec|
   spec.authors = ["Zoobean"]
   spec.homepage = "https://github.com/zoobean/rubocop-flog-flay"
   spec.license = "Nonstandard"
-  spec.required_ruby_version = ">= 3.3"
+  spec.required_ruby_version = ">= 4.0"
   spec.metadata["github_repo"] = "ssh://github.com/zoobean/rubocop-flog-flay"
   spec.metadata["allowed_push_host"] = "https://rubygems.pkg.github.com"
   spec.metadata["default_lint_roller_plugin"] = "RuboCop::FlogFlay::Plugin"

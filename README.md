@@ -4,7 +4,7 @@ Run [Flog](https://github.com/seattlerb/flog) and [Flay](https://github.com/seat
 
 ## Install
 
-Use Ruby 3.3 or newer and RuboCop 1.93 or newer in the 1.x series. To try the plugin from a checkout, add this to your application's Gemfile.
+Use Ruby 4.0 or newer and RuboCop 1.93 or newer in the 1.x series. To try the plugin from a checkout, add this to your application's Gemfile.
 
 ```ruby
 gem "rubocop-flog-flay", path: "../rubocop-flog-flay", require: false
@@ -76,4 +76,4 @@ Use `bundle exec flog --help` and `bundle exec flay --help` for the complete fla
 
 Run `bundle install`, then `bundle exec ruby test/plugin_test.rb -n /flay/` for the Flay checks or change the filter to `/flog/` for Flog. Run `bundle exec rubocop` for Shopify style, performance checks and both plugin cops.
 
-CI tests Ruby 3.3, 3.4 and 4.0, lints the code, builds the gem and loads both cops from a clean install. To release, update the gemspec version and lockfile together, merge the reviewed change and publish a GitHub release tagged `v<version>`. The workflow checks the tag and publishes the verified artifact to Zoobean's GitHub Packages registry.
+CI tests Ruby 4.0, lints the code, builds the gem and loads both cops from a clean install. To release, update the gemspec version and lockfile together, merge the reviewed change and publish a GitHub release tagged `v<version>`. The workflow checks the tag and publishes the verified artifact to Zoobean's GitHub Packages registry.
