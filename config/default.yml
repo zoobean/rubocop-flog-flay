@@ -1,0 +1,10 @@
+FlogFlay/Flog:
+  Description: Flag methods with a high Flog complexity score.
+  Enabled: true
+  Severity: refactor
+  Max: 40
+  MethodsOnly: true
+  Threshold: 100
+  Details: false
+  Timeout: 10
+  Legacy: false
