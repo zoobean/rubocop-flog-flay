@@ -8,6 +8,11 @@ require_relative "rubocop/flog_flay/reports"
 
 module RuboCop
   module FlogFlay
+    def self.legacy_parser
+      require "ruby_parser"
+      RubyParser
+    end
+
     class Plugin < LintRoller::Plugin
       def about
         spec = Gem.loaded_specs.fetch("rubocop-flog-flay")

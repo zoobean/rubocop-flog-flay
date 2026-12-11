@@ -8,22 +8,28 @@ module RuboCop
     class FlogReport < Formatter::BaseFormatter
       def finished(files)
         ::FlogCLI.load_plugins
-        settings = ::FlogCLI.parse_options(Shellwords.split(ENV.fetch("FLOG_OPTIONS", "")))
+        settings = ::FlogCLI.parse_options(ENV.fetch("FLOG_OPTIONS", "").shellsplit)
         cli = ::FlogCLI.new(settings)
+        process_files(cli, files)
+        cli.calculate_total_scores
+        cli.report(output)
+      end
+
+      private
+
+      def process_files(cli, files)
         if options[:stdin]
           # FlogCLI only reads stdin from $stdin, which RuboCop already consumed.
-          cli.instance_variable_get(:@flog).flog_ruby(options[:stdin], files.first, settings[:timeout])
+          cli.instance_variable_get(:@flog).flog_ruby(options[:stdin], files.first, cli.option[:timeout])
         elsif files.any?
           cli.flog(*files)
         end
-        cli.calculate_total_scores
-        cli.report(output)
       end
     end
 
     class FlayReport < Formatter::BaseFormatter
       def finished(files)
-        settings = ::Flay.parse_options(Shellwords.split(ENV.fetch("FLAY_OPTIONS", "")))
+        settings = ::Flay.parse_options(ENV.fetch("FLAY_OPTIONS", "").shellsplit)
         engine = ::Flay.new(settings)
         Cop::FlogFlay::Flay.process_files(engine, files, options[:stdin])
         engine.report(output)

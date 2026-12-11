@@ -29,6 +29,9 @@ jobs:
         with:
           ruby-version: "4.0"
           bundler-cache: true
+      - name: Check Ruby syntax and warnings
+        run: git ls-files -z '*.rb' '*.gemspec' Gemfile | xargs -0 -n1 ruby -wc
+      - run: bundle exec bundle-audit check --update
       - run: bundle exec rubocop --format github
       - run: gem build --strict rubocop-flog-flay.gemspec
       - name: Load both cops from the installed package

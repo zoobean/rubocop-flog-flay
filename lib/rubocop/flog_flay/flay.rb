@@ -46,7 +46,7 @@ module RuboCop
         def on_new_investigation
           super
           path = processed_source.path
-          results = matches || analyze([path], processed_source.raw_source)
+          results = matches || analyze([ path ], processed_source.raw_source)
           results.fetch(path, {}).each do |line, messages|
             add_offense(processed_source.buffer.line_range(line), message: messages.join("\n"))
           end
@@ -60,19 +60,15 @@ module RuboCop
 
         def settings
           fuzzy = cop_config["Fuzzy"]
-          options = {
+          {
             mass: cop_config["MinMass"],
             liberal: cop_config["Liberal"],
             fuzzy: fuzzy == true ? 1 : fuzzy,
             only: cop_config["Only"]&.to_sym,
             diff: cop_config["Diff"],
             timeout: cop_config["Timeout"],
+            parser: cop_config["Legacy"] ? RuboCop::FlogFlay.legacy_parser : ::Flay::NotRubyParser
           }
-          if cop_config["Legacy"]
-            require "ruby_parser"
-            options[:parser] = RubyParser
-          end
-          options
         end
 
         private
@@ -80,8 +76,7 @@ module RuboCop
         def collect_matches(engine)
           results = {}
           engine.analyze(engine.option[:only]).each do |item|
-            message = match_message(item)
-            message += "\n#{diff(engine, item)}" if engine.option[:diff]
+            message = match_message(engine, item)
             item.locations.each do |location|
               lines = results[location.file] ||= {}
               (lines[location.line] ||= []) << message
@@ -90,16 +85,17 @@ module RuboCop
           results
         end
 
-        def match_message(item)
+        def match_message(engine, item)
           kind = item.identical? ? "Identical" : "Similar"
           locations = item.locations.map do |location|
             "#{PathUtil.smart_path(location.file)}:#{location.line}#{" (fuzzy)" if location.fuzzy?}"
           end
-          "#{kind} #{item.name} (mass#{item.bonus} = #{item.mass}) at #{locations.join(", ")}."
+          message = "#{kind} #{item.name} (mass#{item.bonus} = #{item.mass}) at #{locations.join(", ")}."
+          engine.option[:diff] ? "#{message}\n#{diff(engine, item)}" : message
         end
 
         def diff(engine, item)
-          nodes = engine.hashes.fetch(item.structural_hash).sort_by { |node| [node.file, node.line] }
+          nodes = engine.hashes.fetch(item.structural_hash).sort_by { |node| [ node.file, node.line ] }
           engine.n_way_diff(*nodes.map { |node| engine.sexp_to_rb(node) })
         end
       end
@@ -113,26 +109,30 @@ module RuboCop
       private
 
       def inspect_files(files)
-        flay_groups(files).each_value do |group|
+        targets = files.group_by { |file| @config_store.for_file(file) }
+        flay_groups(targets).each_value do |group|
           matches = group[:cops].first.analyze(group[:paths], @options[:stdin])
           group[:cops].each { |cop| cop.matches = matches }
         end
         super
       end
 
-      def flay_groups(files)
+      def flay_groups(targets)
         groups = {}
-        files.group_by { |file| @config_store.for_file(file) }.each do |config, paths|
-          team = @inspection_team_by_config[config] ||= assemble_team(config)
-          cop = team.cops.grep(Cop::FlogFlay::Flay).first
-          next unless cop
+        targets.each do |config, paths|
+          cops = flay_cops(config)
+          next if cops.empty?
 
-          group = groups[cop.settings] ||= { cops: [], paths: [] }
-          group[:cops] << cop
-          group[:cops].concat(standby_team(config).cops.grep(Cop::FlogFlay::Flay))
-          group[:paths].concat(paths.select { |file| cop.relevant_file?(file) })
+          group = groups[cops.first.settings] ||= { cops: [], paths: [] }
+          group[:cops].concat(cops)
+          group[:paths].concat(paths.select { |file| cops.first.relevant_file?(file) })
         end
         groups
+      end
+
+      def flay_cops(config)
+        team = @inspection_team_by_config[config] ||= assemble_team(config)
+        [ team, standby_team(config) ].flat_map { |t| t.cops.grep(Cop::FlogFlay::Flay) }
       end
     end
   end

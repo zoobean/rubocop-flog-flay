@@ -74,6 +74,6 @@ Use `bundle exec flog --help` and `bundle exec flay --help` for the complete fla
 
 ## Development and releases
 
-Run `bundle install`, then `bundle exec ruby test/plugin_test.rb -n /flay/` for the Flay checks or change the filter to `/flog/` for Flog. Run `bundle exec rubocop` for Shopify style, performance checks and both plugin cops.
+Run `bundle install`, then `bundle exec ruby test/plugin_test.rb -n /flay/` for the Flay checks or change the filter to `/flog/` for Flog. Run `bundle exec rubocop` for Omakase style, Minitest, performance, security, complexity and both plugin cops. Use `bundle exec bundle-audit check --update` to check the lockfile for known vulnerabilities.
 
 CI tests Ruby 4.0, lints the code, builds the gem and loads both cops from a clean install. To release, update the gemspec version and lockfile together, merge the reviewed change and publish a GitHub release tagged `v<version>`. The workflow checks the tag and publishes the verified artifact to Zoobean's GitHub Packages registry.

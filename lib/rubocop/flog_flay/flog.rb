@@ -8,14 +8,6 @@ module RuboCop
       class Flog < Base
         def on_new_investigation
           super
-          flog = analyze
-          findings = Hash.new { |hash, line| hash[line] = [] }
-          flog.each_by_score(flog.threshold) do |name, score, calls|
-            next if score <= cop_config["Max"]
-
-            line = start_line(flog.method_locations[name])
-            findings[line] << score_message(name, score, calls)
-          end
           findings.each { |line, messages| add_offense(processed_source.buffer.line_range(line), message: messages.join(" ")) }
         rescue Timeout::Error, RubyParser::SyntaxError, Racc::ParseError => error
           add_global_offense("Flog could not analyze this file (#{error.message}).", severity: :warning)
@@ -23,15 +15,23 @@ module RuboCop
 
         private
 
-        def analyze
-          options = { methods: cop_config["MethodsOnly"], threshold: cop_config["Threshold"] / 100.0 }
-          if cop_config["Legacy"]
-            require "ruby_parser"
-            options[:parser] = RubyParser
-          end
+        def findings
+          flog = analyze
+          results = Hash.new { |hash, line| hash[line] = [] }
+          flog.each_by_score(flog.threshold) do |name, score, calls|
+            next if score <= cop_config["Max"]
 
-          flog = ::Flog.new(options)
-          flog.flog_ruby!(processed_source.raw_source, processed_source.path, cop_config["Timeout"])
+            line = start_line(flog.method_locations[name])
+            results[line] << score_message(name, score, calls)
+          end
+          results
+        end
+
+        def analyze
+          settings = cop_config
+          parser = RuboCop::FlogFlay.legacy_parser if settings["Legacy"]
+          flog = ::Flog.new(methods: settings["MethodsOnly"], threshold: settings["Threshold"] / 100.0, parser: parser)
+          flog.flog_ruby!(processed_source.raw_source, processed_source.path, settings["Timeout"])
           flog.calculate_total_scores
           flog
         end

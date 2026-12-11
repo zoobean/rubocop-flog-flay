@@ -4,13 +4,14 @@ Gem::Specification.new do |spec|
   spec.name = "rubocop-flog-flay"
   spec.version = "0.1.0"
   spec.summary = "Flog complexity and Flay duplication checks for RuboCop"
-  spec.authors = ["Zoobean"]
+  spec.authors = [ "Zoobean" ]
   spec.homepage = "https://github.com/zoobean/rubocop-flog-flay"
   spec.license = "Nonstandard"
   spec.required_ruby_version = ">= 4.0"
   spec.metadata["github_repo"] = "ssh://github.com/zoobean/rubocop-flog-flay"
   spec.metadata["allowed_push_host"] = "https://rubygems.pkg.github.com"
   spec.metadata["default_lint_roller_plugin"] = "RuboCop::FlogFlay::Plugin"
+  spec.metadata["rubygems_mfa_required"] = "true"
   spec.files = Dir["lib/**/*.rb", "config/default.yml", "README.md"]
 
   spec.add_dependency("flay", "~> 2.14.5")
