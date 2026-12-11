@@ -8,3 +8,15 @@ FlogFlay/Flog:
   Details: false
   Timeout: 10
   Legacy: false
+
+FlogFlay/Flay:
+  Description: Find structurally similar or identical code across RuboCop targets.
+  Enabled: true
+  Severity: refactor
+  MinMass: 16
+  Liberal: false
+  Fuzzy: false
+  Only: ~
+  Diff: false
+  Timeout: 10
+  Legacy: false

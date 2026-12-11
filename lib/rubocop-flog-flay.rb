@@ -3,6 +3,7 @@
 require "rubocop"
 require "lint_roller"
 require_relative "rubocop/flog_flay/flog"
+require_relative "rubocop/flog_flay/flay"
 
 module RuboCop
   module FlogFlay

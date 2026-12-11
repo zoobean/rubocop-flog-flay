@@ -5,10 +5,11 @@ require "json"
 require "open3"
 require "tmpdir"
 require "flog"
+require "flay"
 
 class PluginTest < Minitest::Test
   def setup
-    @dir = Dir.mktmpdir
+    @dir = File.realpath(Dir.mktmpdir)
   end
 
   def teardown
@@ -37,7 +38,44 @@ class PluginTest < Minitest::Test
     refute_includes(message, "#work")
   end
 
+  def test_flay_matches_upstream_across_parallel_workers_and_invalidates_cached_peers
+    write("a.rb", "class A\n  def foo(x); x + 1; end\nend")
+    write("b.rb", "class B\n  def bar(y); y + 2; end\nend")
+    engine = Flay.new(mass: 4)
+    engine.process(*Dir[File.join(@dir, "*.rb")])
+    match = engine.analyze.fetch(0)
+    config = "FlogFlay/Flay:\n  MinMass: 4\n  Diff: true"
+    offenses = inspect_code(config, "--parallel", "a.rb", "b.rb")
+    assert_equal(match.locations.map(&:line), offenses.map { |item| item.dig("location", "line") })
+    message = offenses.first.fetch("message")
+    assert_includes(message, "Similar #{match.name} (mass = #{match.mass}) at a.rb:2, b.rb:2")
+    assert_includes(message, "B: def bar(y)")
+    write("b.rb", "class B; end")
+    assert_empty(inspect_code(config, "--parallel", "a.rb", "b.rb"))
+  end
+
+  def test_flay_respects_targets_ignore_file_and_cop_exclusions
+    ["a.rb", "b.rb", "c.rb"].each { |path| write(path, "class A; def foo(x); x + 1; end; end") }
+    config = "FlogFlay/Flay:\n  MinMass: 4\n  Exclude: ['c.rb']"
+    assert_empty(inspect_code(config, "a.rb"))
+    write(".flayignore", "b.rb")
+    assert_empty(inspect_code(config, "."))
+    write(".flayignore", "")
+    messages = inspect_code(config, ".").map { |offense| offense["message"] }
+    assert_equal(["Identical defn (mass*2 = 20) at a.rb:1, b.rb:1."] * 2, messages)
+  end
+
+  def test_flay_fuzzy_matches_in_unsaved_code
+    source = "def foo(x); extra; x + 1; end\ndef bar(y); y + 2; end"
+    config = "FlogFlay/Flay:\n  MinMass: 4\n  Liberal: true\n  Only: defn"
+    assert_empty(inspect_code(config, "--stdin", "x.rb", stdin: source))
+    results = inspect_code("#{config}\n  Fuzzy: true", "--stdin", "x.rb", stdin: source)
+    assert_equal(2, results.length)
+    assert_includes(results.first["message"], "x.rb:1 (fuzzy), x.rb:2")
+  end
+
   private
+
 
   def write(path, contents)
     File.write(File.join(@dir, path), contents)
