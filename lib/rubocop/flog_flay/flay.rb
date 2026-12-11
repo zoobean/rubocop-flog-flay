@@ -12,6 +12,31 @@ module RuboCop
           def support_multiple_source?
             true
           end
+
+          def process_files(engine, files, stdin)
+            extensions = ::Flay.load_plugins
+            paths = PathExpander.new([], nil).filter_files(files, ::Flay::DEFAULT_IGNORE)
+            paths.sort.each do |path|
+              if !stdin && extensions.include?(File.extname(path).delete_prefix("."))
+                engine.process(path)
+              else
+                process_ruby(engine, path, stdin || File.binread(path))
+              end
+            end
+          end
+
+          private
+
+          def process_ruby(engine, path, source)
+            source = ::Flay::Erubi.new(source).src if path.end_with?(".erb")
+            tree = engine.option[:parser].new.process(source, path, engine.option[:timeout])
+            engine.process_sexp(tree) if tree
+          rescue RubyParser::SyntaxError, Racc::ParseError
+            # RuboCop reports invalid Ruby through Lint/Syntax.
+            nil
+          rescue Timeout::Error
+            raise Error, "Flay timed out parsing #{path}"
+          end
         end
 
         def external_dependency_checksum
@@ -29,10 +54,7 @@ module RuboCop
 
         def analyze(files, stdin)
           engine = ::Flay.new(settings)
-          paths = PathExpander.new([], nil).filter_files(files, ::Flay::DEFAULT_IGNORE)
-          paths.sort.each do |path|
-            process(engine, path, stdin)
-          end
+          self.class.process_files(engine, files, stdin)
           collect_matches(engine)
         end
 
@@ -54,21 +76,6 @@ module RuboCop
         end
 
         private
-
-        def process(engine, path, stdin)
-          source = stdin || File.binread(path)
-          if path.end_with?(".erb")
-            require "flay_erb"
-            source = ::Flay::Erubi.new(source).src
-          end
-          tree = engine.option[:parser].new.process(source, path, engine.option[:timeout])
-          engine.process_sexp(tree) if tree
-        rescue RubyParser::SyntaxError, Racc::ParseError
-          # RuboCop reports invalid Ruby through Lint/Syntax.
-          nil
-        rescue Timeout::Error
-          raise Error, "Flay timed out parsing #{path}"
-        end
 
         def collect_matches(engine)
           results = {}

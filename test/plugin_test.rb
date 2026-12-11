@@ -74,17 +74,36 @@ class PluginTest < Minitest::Test
     assert_includes(results.first["message"], "x.rb:1 (fuzzy), x.rb:2")
   end
 
+  def test_erb_uses_flays_template_handler
+    write("a.erb", "<%= some(x + 1) %>")
+    write("b.erb", "<%= more(y + 2) %>")
+    results = inspect_code("FlogFlay/Flay:\n  MinMass: 4", "--plugin", "rubocop-erb", "a.erb", "b.erb")
+    assert_equal(2, results.size)
+    assert_includes(results.first.fetch("message"), "Similar attrasgn (mass = 12)")
+  end
+
+  def test_native_reports_use_upstream_flags_and_output_paths
+    write("a.rb", "class A; def foo(x); x + 1; end; end")
+    write("b.rb", "class B; def bar(y); y + 2; end; end")
+    inspect_code("", "-f", "RuboCop::FlogFlay::FlogReport", "-o", "flog.txt",
+      "-f", "RuboCop::FlogFlay::FlayReport", "-o", "flay.txt", "a.rb", "b.rb",
+      env: { "FLOG_OPTIONS" => "--group --all", "FLAY_OPTIONS" => "--summary -m4" })
+    assert_includes(File.read(File.join(@dir, "flog.txt")), "A total")
+    assert_includes(File.read(File.join(@dir, "flay.txt")), "Total score (lower is better) = 10")
+  end
+
   private
+
 
 
   def write(path, contents)
     File.write(File.join(@dir, path), contents)
   end
 
-  def inspect_code(config, *args, stdin: "")
+  def inspect_code(config, *args, stdin: "", env: {})
     write(".rubocop.yml", "plugins: [rubocop-flog-flay]\nAllCops:\n  NewCops: enable\n#{config}\n")
     command = [RbConfig.ruby, Gem.bin_path("rubocop", "rubocop"), "--format", "json", "--cache-root", @dir, "--only", "FlogFlay"]
-    out, err, status = Open3.capture3(*command, *args, chdir: @dir, stdin_data: stdin)
+    out, err, status = Open3.capture3(env, *command, *args, chdir: @dir, stdin_data: stdin)
     assert_includes([0, 1], status.exitstatus, err)
     assert_empty(err)
     JSON.parse(out).fetch("files").flat_map { |file| file.fetch("offenses") }
