@@ -44,25 +44,25 @@ GEM
       path_expander (~> 2.0)
       prism (>= 1.9, < 3)
       sexp_processor (~> 4.8)
-    herb (0.11.3)
-    herb (0.11.3-aarch64-linux-gnu)
-    herb (0.11.3-aarch64-linux-musl)
-    herb (0.11.3-arm-linux-gnu)
-    herb (0.11.3-arm-linux-musl)
-    herb (0.11.3-arm64-darwin)
-    herb (0.11.3-x86_64-darwin)
-    herb (0.11.3-x86_64-linux-gnu)
-    herb (0.11.3-x86_64-linux-musl)
+    herb (0.12.0)
+    herb (0.12.0-aarch64-linux-gnu)
+    herb (0.12.0-aarch64-linux-musl)
+    herb (0.12.0-arm-linux-gnu)
+    herb (0.12.0-arm-linux-musl)
+    herb (0.12.0-arm64-darwin)
+    herb (0.12.0-x86_64-darwin)
+    herb (0.12.0-x86_64-linux-gnu)
+    herb (0.12.0-x86_64-linux-musl)
     i18n (1.15.2)
       concurrent-ruby (~> 1.0)
-    json (3.3.0)
+    json (3.3.2)
     language_server-protocol (3.17.0.6)
     lint_roller (1.1.0)
     logger (1.7.0)
     minitest (6.1.0)
       drb (~> 2.0)
       prism (>= 1.5, < 3)
-    parallel (2.3.0)
+    parallel (2.3.1)
     parser (3.3.14.0)
       ast (~> 2.4.1)
       racc
@@ -79,7 +79,7 @@ GEM
     racc (1.8.1)
     rack (3.2.9)
     rainbow (3.1.1)
-    regexp_parser (2.13.4)
+    regexp_parser (2.14.2)
     rubocop (1.93.0)
       json (>= 2.3)
       language_server-protocol (~> 3.17.0.2)
@@ -96,7 +96,7 @@ GEM
       parser (>= 3.3.7.2)
       prism (>= 1.7)
       racc
-    rubocop-erb (0.8.2)
+    rubocop-erb (0.11.0)
       herb (~> 0.9, >= 0.9.3)
       lint_roller (~> 1.1)
       rubocop (~> 1.84)
@@ -150,7 +150,7 @@ PLATFORMS
 DEPENDENCIES
   bundler-audit (~> 0.9)
   minitest (~> 6.0)
-  rubocop-erb (~> 0.8)
+  rubocop-erb (~> 0.11)
   rubocop-flog-flay!
   rubocop-minitest (~> 0.41)
   rubocop-rails-omakase (~> 1.1)
@@ -169,22 +169,22 @@ CHECKSUMS
   erubi (1.13.1) sha256=a082103b0885dbc5ecf1172fede897f9ebdb745a4b97a5e8dc63953db1ee4ad9
   flay (2.14.5) sha256=2f6c97ade18eacc87dabdc8a1a2fa5cbd80b84eb0e290cea7af257ac0801a206
   flog (4.10.0) sha256=2343b36f8cbd7bf0c1236a5669eb9a38e2ea8f92f5a02bfd79585be5c55a1a40
-  herb (0.11.3) sha256=9a7e18732354a44fb40e009522243fb24b882346f184c9df411a56cc44e91cd1
-  herb (0.11.3-aarch64-linux-gnu) sha256=cf0ff5ea95df4709c4afe6f5f0c574c5943a7c3eff1b4eee745af77359d2d8b0
-  herb (0.11.3-aarch64-linux-musl) sha256=f0b2cdb5be9f444a55978ac5cf5769da18b6c3ff093c4d43e02d9b0286dc0ea7
-  herb (0.11.3-arm-linux-gnu) sha256=fcbd9c6d38d733d8f57f691c807358fa9bafe9d0d46bdac644ad5502f6ff408a
-  herb (0.11.3-arm-linux-musl) sha256=db0fe7ec45d88c2f3e865b1216ba248edce6a107c5d400252d14d73ddf1190e9
-  herb (0.11.3-arm64-darwin) sha256=2455cb33c85056aee29b72759ac272c63daa77f95c40d15c134b27cb462dfbb6
-  herb (0.11.3-x86_64-darwin) sha256=f67dc74663fd3247f8cbaaf8d9cd5693b740b785130b336e2f08428beb9f8264
-  herb (0.11.3-x86_64-linux-gnu) sha256=a1f5d4b26cb097ce1d6785c7dd24f4551c43cf3d5713d1aa1898f440b86d2799
-  herb (0.11.3-x86_64-linux-musl) sha256=af5634e0402d8e552bd5d0b332016852d34967d5d48aa9c432572608fe3070fe
+  herb (0.12.0) sha256=d342f7c26d4cb09c1a498236f44b480de7549e0b33820a66ce9095360c821bc6
+  herb (0.12.0-aarch64-linux-gnu) sha256=098aa7d0ca1880a9333efde375ac885c448fb7f0776af239d9389bb6c24ec69f
+  herb (0.12.0-aarch64-linux-musl) sha256=9272e06b18b9f2897811ee720d2825bb9a7b8813d8fc157179fa78785bac607a
+  herb (0.12.0-arm-linux-gnu) sha256=abdafcd32c86d14624c2c0acace7e429c94551bc812f8c54ce60de3aecfbd91a
+  herb (0.12.0-arm-linux-musl) sha256=9dad5096d0236c7b0339921c37fe90a7c9ceff92273a28e0dbb03aa17e5341b0
+  herb (0.12.0-arm64-darwin) sha256=a706fa78ebd162c54b5597ea11487427951b6f95f1a470d59210c80eb0e22ef0
+  herb (0.12.0-x86_64-darwin) sha256=37db06f3ea596de26729540173c27b22b668a14841c19f06661fdd6d24df0ac1
+  herb (0.12.0-x86_64-linux-gnu) sha256=c036c80cce9bfcb38917cc23ce774ac52fbdb5e97426d10d5c11407b51318b2a
+  herb (0.12.0-x86_64-linux-musl) sha256=e8afecb7b45b54e41b480d66fc9ddf2ede2791d80e5ac6ae16ae93f62fc90c1f
   i18n (1.15.2) sha256=00f9eb62412fe593b2a65a97daa75300d37abb8f7202ec748e94b6d46a9dd1b5
-  json (3.3.0) sha256=94cf56d788d6c3f7728e8e8d8d1a33f6423f8497a65239c0710dd6a3320f4a0a
+  json (3.3.2) sha256=c0bb984ea82012f44b89384d10769b0898030c1068acc5f1cd1b4f2d7ff17759
   language_server-protocol (3.17.0.6) sha256=5ef2c0c138f8267e1bc631d3328347d354f96724b0af22f2c79516120443b7f0
   lint_roller (1.1.0) sha256=2c0c845b632a7d172cb849cc90c1bce937a28c5c8ccccb50dfd46a485003cc87
   logger (1.7.0) sha256=196edec7cc44b66cfb40f9755ce11b392f21f7967696af15d274dde7edff0203
   minitest (6.1.0) sha256=ff373595aa8888631e8a5463986a76b3845346ae6d7fa46e139c1633d418076e
-  parallel (2.3.0) sha256=f75a3e904101ce6a1ccb6b8dc800cbafd42166d83330192438dcf29395167a6f
+  parallel (2.3.1) sha256=3cec4d2f5dadff562e50599f1f36cab8742e14c346bfc6404fbf645369532bca
   parser (3.3.14.0) sha256=62f8f76af7b919425ee2d811880e9dcb8011ab40bfd59970dfb583141697e58f
   path_expander (2.0.2) sha256=e1558e0b025b1db79cd2a5625ca6b22ef869c1e4b64d2e824007d593208ed5ab
   prism (2.3.0) sha256=1a12f07cfc8627ae13036759d3b02347752badaadd596a2e98b88d12f38d3ad3
@@ -199,10 +199,10 @@ CHECKSUMS
   racc (1.8.1) sha256=4a7f6929691dbec8b5209a0b373bc2614882b55fc5d2e447a21aaa691303d62f
   rack (3.2.9) sha256=8235c1d08f0c461bedcff4413bbeba888173e5b09e1332ae951c98f0ee460dcc
   rainbow (3.1.1) sha256=039491aa3a89f42efa1d6dec2fc4e62ede96eb6acd95e52f1ad581182b79bc6a
-  regexp_parser (2.13.4) sha256=1d0547814f57e6f00946957bd0ca201bc42f42cfb08eee89df60998aedcd8a3b
+  regexp_parser (2.14.2) sha256=a4b88f2b4b13ecdda4d5a508abcb509cf7ae1bb0a9a09c38e6aef2bb160e140b
   rubocop (1.93.0) sha256=cb675628d17fe21dfab42f84848040ca2785c22ee4df41c888bfc404f3e74684
   rubocop-ast (1.54.0) sha256=11f7cadec54e593e905b1bb78f2b28bdd4b8e13b34cb82fe49c876e3dd5008c1
-  rubocop-erb (0.8.2) sha256=180e2881587e42a61b18b1b0a644bef5cc30bcf5e0e7846b88db2da86ec2cc11
+  rubocop-erb (0.11.0) sha256=f00016e74ee320008333c127bbe4e47fbf8c71f9d9ea522aa0b8814c49dcba22
   rubocop-flog-flay (0.1.0)
   rubocop-minitest (0.41.0) sha256=c15bfe00134a30c8a00ce670b07ecc80440455ba277b8682cf0d515c98ee7426
   rubocop-performance (1.27.0) sha256=eeeb1374d062a368ee1c787b70eb0b0cc4b184cb1f8565f424760946146d61ce
